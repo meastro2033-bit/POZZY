@@ -1,0 +1,11 @@
+{
+ "id": "test-v2-karusel",
+ "type": "karusel",
+ "photo": true,
+ "files": [
+  "test-v2-karusel-1.jpg",
+  "test-v2-karusel-2.jpg",
+  "test-v2-karusel-3.jpg",
+  "test-v2-karusel-story.jpg"
+ ]
+}
