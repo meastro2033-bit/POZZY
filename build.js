@@ -1,29 +1,55 @@
-// queue/*.json içindeki her haber için cards/<id>.jpg yoksa kartı üretir.
-// queue dosyası: {"id","headline","spot","category","date","image_url","credit"}
-// image_url boşsa sarı "İyi haber!" kartı, doluysa fotoğraflı kart.
-const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
-fs.mkdirSync('cards',{recursive:true});fs.mkdirSync('/tmp/pozzy-img',{recursive:true});
-(async()=>{
- let fail=0;
- for(const f of fs.readdirSync('queue').filter(f=>f.endsWith('.json')).sort()){
-  const q=JSON.parse(fs.readFileSync(path.join('queue',f),'utf8'));
-  const id=q.id||f.replace(/\.json$/,''); const out=`cards/${id}.jpg`;
-  if(fs.existsSync(out)) continue;
-  const job={headline:q.headline,spot:q.spot||'',category:q.category||'İyi haber',date:q.date,credit:q.credit||''};
-  let script='card.js';
-  if(q.image_url){
-   try{
-    const r=await fetch(q.image_url,{headers:{'User-Agent':'PozzyCardBot/1.0 (github.com/meastro2033-bit/POZZY)'}});
-    const ct=r.headers.get('content-type')||'';
-    if(!r.ok||!ct.startsWith('image/')) throw new Error(`indirme: ${r.status} ${ct}`);
-    const ext=ct.includes('png')?'png':ct.includes('webp')?'webp':'jpg';
-    const img=`/tmp/pozzy-img/${id}.${ext}`; fs.writeFileSync(img,Buffer.from(await r.arrayBuffer()));
-    job.image=img; script='render.js';
-   }catch(e){console.error(`[${id}] fotoğraf alınamadı, sarı karta düşülüyor: ${e.message}`)}
+// queue/<id>.json → cards/ altında Pozzytivite görselleri. Bitince cards/<id>.done.json yazar.
+// Ortak alanlar: id, type ("post" | "karusel" | "ozet"), date "GG.AA.YYYY", story (post/karusel için varsayılan true)
+//  post    : headline, spot, category, image_url, credit       → cards/<id>.jpg (+ cards/<id>-story.jpg)
+//            image_url boşsa ya da inmezse sarı "İyi haber!" kartı
+//  karusel : headline, category, image_url, credit,
+//            karusel: {label, cover_title, slides:[{title, paragraphs:[..], stat:{value,label}, source}]} (1-3 detay)
+//                                                               → cards/<id>-1.jpg … -N.jpg (+ story)
+//  ozet    : day_label ("18 Aralık 2026 · Cuma"), items:[{category,title}] (3-5) → cards/<id>.jpg
+const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), P = require('./pozzy');
+const UA = 'PozzyCardBot/1.0 (github.com/meastro2033-bit/POZZY)';
+fs.mkdirSync('cards', { recursive: true });
+
+async function fetchImg(url) {
+  const r = await fetch(url, { headers: { 'User-Agent': UA } });
+  const ct = (r.headers.get('content-type') || '').split(';')[0];
+  if (!r.ok || !ct.startsWith('image/')) throw new Error(`indirme: ${r.status} ${ct}`);
+  return `data:${ct};base64,${Buffer.from(await r.arrayBuffer()).toString('base64')}`;
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  let fail = 0;
+  for (const f of fs.readdirSync('queue').filter(f => f.endsWith('.json')).sort()) {
+    let q; try { q = JSON.parse(fs.readFileSync(path.join('queue', f), 'utf8')); } catch (e) { console.error(`[${f}] JSON bozuk`); fail++; continue; }
+    const id = q.id || f.replace(/\.json$/, ''), type = q.type || 'post';
+    const done = `cards/${id}.done.json`;
+    if (fs.existsSync(done) || (!q.type && fs.existsSync(`cards/${id}.jpg`))) continue; // önceden üretilmiş
+    const d = { ...q, category: q.category || 'İyi haber', spot: q.spot || '', credit: q.credit || '' };
+    if (q.image_url && type !== 'ozet') {
+      try { d.img = await fetchImg(q.image_url); }
+      catch (e) { console.error(`[${id}] fotoğraf alınamadı, fotoğrafsız şablona düşülüyor: ${e.message}`); d.credit = ''; }
+    }
+    if (!d.img) d.credit = '';
+    const files = [];
+    try {
+      if (type === 'ozet') {
+        await P.shoot(browser, P.ozet(d), `cards/${id}.jpg`); files.push(`${id}.jpg`);
+      } else if (type === 'karusel') {
+        const pages = P.karusel(d);
+        for (let i = 0; i < pages.length; i++) { await P.shoot(browser, pages[i], `cards/${id}-${i + 1}.jpg`); files.push(`${id}-${i + 1}.jpg`); }
+      } else {
+        await P.shoot(browser, d.img ? P.main(d) : P.sari(d), `cards/${id}.jpg`); files.push(`${id}.jpg`);
+      }
+      if (type !== 'ozet' && q.story !== false) { await P.shoot(browser, P.story(d), `cards/${id}-story.jpg`); files.push(`${id}-story.jpg`); }
+      fs.writeFileSync(done, JSON.stringify({ id, type, photo: !!d.img, files }, null, 1));
+      console.log(`[${id}] ${type} → ${files.join(', ')}`);
+    } catch (e) {
+      console.error(`[${id}] üretilemedi: ${e.message}`);
+      fs.writeFileSync(done, JSON.stringify({ id, type, error: e.message, files }, null, 1));
+      fail++;
+    }
   }
-  const tmp=`/tmp/pozzy-${id}.json`; fs.writeFileSync(tmp,JSON.stringify(job));
-  try{execFileSync('node',[script,tmp,out],{stdio:'inherit'});console.log(`[${id}] ${script} → ${out}`)}
-  catch(e){console.error(`[${id}] kart üretilemedi`);fail++}
- }
- process.exit(fail?1:0);
+  await browser.close();
+  console.log(fail ? `${fail} hata (done.json içinde)` : "tamam"); process.exit(0);
 })();
