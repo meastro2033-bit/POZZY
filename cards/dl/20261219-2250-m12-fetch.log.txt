@@ -1,0 +1,80 @@
+
+---
+
+---
+HATA: python3 -m yt_dlp -q --no-playlist  -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" --merge-output-format mp4  --force-keyframes-at-cuts -o "cards/dl/20261219-2250-m12-fetch-promo.mp4" "https://www.youtube.com/watch?v=o6fzfGKMk90"
+to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config. YouTube extraction without a JS runtime has been deprecated, and some formats may be missing. See  https://github.com/yt-dlp/yt-dlp/wiki/EJS  for details on installing one
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] o6fzfGKMk90: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+
+---
+HATA: python3 -m yt_dlp -q --no-playlist --extractor-args "youtube:player_client=tv" -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" --merge-output-format mp4  --force-keyframes-at-cuts -o "cards/dl/20261219-2250-m12-fetch-promo.mp4" "https://www.youtube.com/watch?v=o6fzfGKMk90"
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] o6fzfGKMk90: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+
+---
+HATA: python3 -m yt_dlp -q --no-playlist --extractor-args "youtube:player_client=web_safari" -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" --merge-output-format mp4  --force-keyframes-at-cuts -o "cards/dl/20261219-2250-m12-fetch-promo.mp4" "https://www.youtube.com/watch?v=o6fzfGKMk90"
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] o6fzfGKMk90: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+
+---
+HATA: python3 -m yt_dlp -q --no-playlist --extractor-args "youtube:player_client=mweb" -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" --merge-output-format mp4  --force-keyframes-at-cuts -o "cards/dl/20261219-2250-m12-fetch-promo.mp4" "https://www.youtube.com/watch?v=o6fzfGKMk90"
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] o6fzfGKMk90: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+
+---
+HATA: python3 -m yt_dlp -q --no-playlist --extractor-args "youtube:player_client=android_vr" -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" --merge-output-format mp4  --force-keyframes-at-cuts -o "cards/dl/20261219-2250-m12-fetch-promo.mp4" "https://www.youtube.com/watch?v=o6fzfGKMk90"
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] o6fzfGKMk90: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+
+---
+HATA: python3 -m yt_dlp -q --no-playlist  -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" --merge-output-format mp4  --force-keyframes-at-cuts -o "cards/dl/20261219-2250-m12-fetch-ag.mp4" "https://www.youtube.com/watch?v=G5n4owNQKYQ"
+to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config. YouTube extraction without a JS runtime has been deprecated, and some formats may be missing. See  https://github.com/yt-dlp/yt-dlp/wiki/EJS  for details on installing one
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] G5n4owNQKYQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+
+---
+HATA: python3 -m yt_dlp -q --no-playlist --extractor-args "youtube:player_client=tv" -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" --merge-output-format mp4  --force-keyframes-at-cuts -o "cards/dl/20261219-2250-m12-fetch-ag.mp4" "https://www.youtube.com/watch?v=G5n4owNQKYQ"
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] G5n4owNQKYQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+
+---
+HATA: python3 -m yt_dlp -q --no-playlist --extractor-args "youtube:player_client=web_safari" -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" --merge-output-format mp4  --force-keyframes-at-cuts -o "cards/dl/20261219-2250-m12-fetch-ag.mp4" "https://www.youtube.com/watch?v=G5n4owNQKYQ"
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] G5n4owNQKYQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+
+---
+HATA: python3 -m yt_dlp -q --no-playlist --extractor-args "youtube:player_client=mweb" -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" --merge-output-format mp4  --force-keyframes-at-cuts -o "cards/dl/20261219-2250-m12-fetch-ag.mp4" "https://www.youtube.com/watch?v=G5n4owNQKYQ"
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] G5n4owNQKYQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+
+---
+HATA: python3 -m yt_dlp -q --no-playlist --extractor-args "youtube:player_client=android_vr" -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" --merge-output-format mp4  --force-keyframes-at-cuts -o "cards/dl/20261219-2250-m12-fetch-ag.mp4" "https://www.youtube.com/watch?v=G5n4owNQKYQ"
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] G5n4owNQKYQ: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+
+---
+HATA: python3 -m yt_dlp -q --no-playlist  -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" --merge-output-format mp4 --download-sections "*20-80" --download-sections "*400-440" --download-sections "*900-940" --force-keyframes-at-cuts -o "cards/dl/20261219-2250-m12-fetch-ride.mp4" "https://www.youtube.com/watch?v=iFAqEDeTrso"
+to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config. YouTube extraction without a JS runtime has been deprecated, and some formats may be missing. See  https://github.com/yt-dlp/yt-dlp/wiki/EJS  for details on installing one
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] iFAqEDeTrso: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+
+---
+HATA: python3 -m yt_dlp -q --no-playlist --extractor-args "youtube:player_client=tv" -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" --merge-output-format mp4 --download-sections "*20-80" --download-sections "*400-440" --download-sections "*900-940" --force-keyframes-at-cuts -o "cards/dl/20261219-2250-m12-fetch-ride.mp4" "https://www.youtube.com/watch?v=iFAqEDeTrso"
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] iFAqEDeTrso: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+
+---
+HATA: python3 -m yt_dlp -q --no-playlist --extractor-args "youtube:player_client=web_safari" -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" --merge-output-format mp4 --download-sections "*20-80" --download-sections "*400-440" --download-sections "*900-940" --force-keyframes-at-cuts -o "cards/dl/20261219-2250-m12-fetch-ride.mp4" "https://www.youtube.com/watch?v=iFAqEDeTrso"
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] iFAqEDeTrso: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+
+---
+HATA: python3 -m yt_dlp -q --no-playlist --extractor-args "youtube:player_client=mweb" -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" --merge-output-format mp4 --download-sections "*20-80" --download-sections "*400-440" --download-sections "*900-940" --force-keyframes-at-cuts -o "cards/dl/20261219-2250-m12-fetch-ride.mp4" "https://www.youtube.com/watch?v=iFAqEDeTrso"
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] iFAqEDeTrso: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+
+---
+HATA: python3 -m yt_dlp -q --no-playlist --extractor-args "youtube:player_client=android_vr" -f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" --merge-output-format mp4 --download-sections "*20-80" --download-sections "*400-440" --download-sections "*900-940" --force-keyframes-at-cuts -o "cards/dl/20261219-2250-m12-fetch-ride.mp4" "https://www.youtube.com/watch?v=iFAqEDeTrso"
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] iFAqEDeTrso: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
