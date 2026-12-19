@@ -1,11 +1,12 @@
 // queue/<id>.json → cards/ altında Pozzytivite görselleri. Bitince cards/<id>.done.json yazar.
-// Ortak alanlar: id, type ("post" | "karusel" | "ozet"), date "GG.AA.YYYY", story (post/karusel için varsayılan true)
+// Ortak alanlar: id, type ("post" | "karusel" | "ozet" | "fetch"), date "GG.AA.YYYY", story (post/karusel için varsayılan true)
 //  post    : headline, spot, category, image_url, credit       → cards/<id>.jpg (+ cards/<id>-story.jpg)
 //            image_url boşsa ya da inmezse sarı "İyi haber!" kartı
 //  karusel : headline, category, image_url, credit,
 //            karusel: {label, cover_title, slides:[{title, paragraphs:[..], stat:{value,label}, source}]} (1-3 detay)
 //                                                               → cards/<id>-1.jpg … -N.jpg (+ story)
 //  ozet    : day_label ("18 Aralık 2026 · Cuma"), items:[{category,title}] (3-5) → cards/<id>.jpg
+//  fetch   : items:[{name,url,sections}] → cards/dl/<id>-<name>.mp4 (fetch.js)
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), P = require('./pozzy');
 const UA = 'PozzyCardBot/1.0 (github.com/meastro2033-bit/POZZY)';
 fs.mkdirSync('cards', { recursive: true });
@@ -25,6 +26,11 @@ async function fetchImg(url) {
     const id = q.id || f.replace(/\.json$/, ''), type = q.type || 'post';
     const done = `cards/${id}.done.json`;
     if (fs.existsSync(done) || (!q.type && fs.existsSync(`cards/${id}.jpg`))) continue; // önceden üretilmiş
+    if (type === 'fetch') { // video kaynaklarını indir (fetch.js)
+      try { const files = require('./fetch.js')(q, id); fs.writeFileSync(done, JSON.stringify({ id, type, files }, null, 1)); }
+      catch (e) { fail++; fs.writeFileSync(done, JSON.stringify({ id, type, error: String(e.message).slice(0, 1500) }, null, 1)); }
+      continue;
+    }
     const d = { ...q, category: q.category || 'İyi haber', spot: q.spot || '', credit: q.credit || '' };
     if (q.image_url && type !== 'ozet') {
       try { d.img = await fetchImg(q.image_url); }

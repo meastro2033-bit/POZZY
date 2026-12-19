@@ -1,0 +1,9 @@
+{
+  "id": "20261219-2250-m12-fetch",
+  "type": "fetch",
+  "items": [
+    {"name": "promo", "url": "https://www.youtube.com/watch?v=o6fzfGKMk90"},
+    {"name": "ag", "url": "https://www.youtube.com/watch?v=G5n4owNQKYQ"},
+    {"name": "ride", "url": "https://www.youtube.com/watch?v=iFAqEDeTrso", "sections": ["*20-80", "*400-440", "*900-940"]}
+  ]
+}
