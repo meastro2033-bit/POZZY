@@ -1,0 +1,32 @@
+{
+  "id": "20261219-0853-cocuk-olum-hizi-yariya",
+  "type": "karusel",
+  "date": "19.12.2026",
+  "headline": "Türkiye'de 5 yaş altı çocuk ölüm hızı neredeyse yarıya indi",
+  "category": "Sağlık",
+  "image_url": "",
+  "credit": "",
+  "karusel": {
+    "label": "Dosya · Sağlık",
+    "cover_title": "Çocuk ölümleri 16 yılda neredeyse yarıya indi",
+    "slides": [
+      {
+        "title": "Ne oldu?",
+        "paragraphs": [
+          "Türkiye'de 5 yaş altı çocuk ölüm hızı 2009'da binde 17,7 iken 2025'te binde 9,4'e geriledi.",
+          "Bebek ölüm hızı da aynı dönemde binde 13,9'dan binde 7,7'ye indi."
+        ],
+        "stat": {"value": "%47", "label": "5 yaş altı çocuk ölüm hızındaki düşüş (2009-2025)"},
+        "source": "İstiklal, Yeni Ankara, TRT Haber"
+      },
+      {
+        "title": "Neden önemli?",
+        "paragraphs": [
+          "Her 1000 doğumda yaklaşık 8 çocuk daha 5. yaş gününü görebiliyor.",
+          "Türk Çocuk Acil Tıp ve Yoğun Bakım Derneği Başkanı Prof. Dr. Özlem Tekşam, başarıyı sağlık sistemindeki pek çok gelişmenin ortak sonucu olarak görüyor."
+        ],
+        "source": "İstiklal, Yeni Ankara"
+      }
+    ]
+  }
+}
