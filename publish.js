@@ -70,7 +70,19 @@ async function run(job) {
   if (diag) {
     let limit = null;
     if (HOST) limit = await tryCall(HOST, 'GET', `${UID}/content_publishing_limit`, { fields: 'quota_usage,config' });
-    return { ok: !!HOST, ...info, tries, limit };
+    const probes = {};
+    for (const [i, pr] of (job.probes || []).entries()) {
+      const host = pr.host === 'ig' ? IGH : FBH;
+      const params = { ...(pr.params || {}) };
+      for (const k in params) if (params[k] === '$TOKEN') params[k] = TOKEN;
+      const v = pr.ver || VER;
+      try {
+        const url = new URL(`${host}/${v}/${pr.path}`);
+        for (const [k, val] of Object.entries({ ...params, access_token: TOKEN })) url.searchParams.set(k, val);
+        const r = await fetch(url); probes[i + ':' + pr.path] = await r.json();
+      } catch (e) { probes[i + ':' + pr.path] = { err: e.message }; }
+    }
+    return { ok: !!HOST, ...info, tries, limit, probes };
   }
   if (!HOST) throw new Error('Token ile Instagram hesabına erişilemedi: ' + JSON.stringify(tries).slice(0, 600));
   const out = { ok: true, host: HOST };

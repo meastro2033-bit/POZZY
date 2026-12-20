@@ -1,0 +1,1 @@
+{"id": "diag-2", "kind": "diag", "probes": [{"path": "debug_token", "params": {"input_token": "$TOKEN"}}, {"path": "me/permissions"}, {"path": "me", "params": {"fields": "id,name"}}, {"path": "17841454829509471", "ver": "v27.0", "params": {"fields": "id,username"}}, {"path": "me/businesses"}]}
