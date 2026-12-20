@@ -7,6 +7,7 @@
 //                                                               → cards/<id>-1.jpg … -N.jpg (+ story)
 //  ozet    : day_label ("18 Aralık 2026 · Cuma"), items:[{category,title}] (3-5) → cards/<id>.jpg
 //  fetch   : items:[{name,url,sections}] → cards/dl/<id>-<name>.mp4 (fetch.js)
+//  video   : dir, src:{url,ss,t}, dur, amb_vol → cards/<id>.mp4 (video.js; motor video/ klasöründe)
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), P = require('./pozzy');
 const UA = 'PozzyCardBot/1.0 (github.com/meastro2033-bit/POZZY)';
 fs.mkdirSync('cards', { recursive: true });
@@ -29,6 +30,11 @@ async function fetchImg(url) {
     if (type === 'fetch') { // video kaynaklarını indir (fetch.js)
       try { const files = require('./fetch.js')(q, id); fs.writeFileSync(done, JSON.stringify({ id, type, files }, null, 1)); }
       catch (e) { fail++; fs.writeFileSync(done, JSON.stringify({ id, type, error: String(e.message).slice(0, 1500) }, null, 1)); }
+      continue;
+    }
+    if (type === 'video') { // içini ısıtan reel (video.js) → cards/<id>.mp4
+      try { const files = await require('./video.js')(q, id); fs.writeFileSync(done, JSON.stringify({ id, type, files }, null, 1)); console.log(`[${id}] video → ${files}`); }
+      catch (e) { fail++; console.error(`[${id}] video üretilemedi: ${e.message}`); fs.writeFileSync(done, JSON.stringify({ id, type, error: String(e.message).slice(0, 1500) }, null, 1)); }
       continue;
     }
     const d = { ...q, category: q.category || 'İyi haber', spot: q.spot || '', credit: q.credit || '' };
