@@ -1,0 +1,74 @@
+{
+ "ok": false,
+ "token_prefix": "EAA",
+ "token_len": 252,
+ "host": null,
+ "uid": "17841454829509471",
+ "tries": {
+  "ig_me": {
+   "ok": false,
+   "error": "GET graph.instagram.com/me: 400 {\"message\":\"Invalid OAuth access token - Cannot parse access token\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AaxHs2E1yHBX3Wfz_m1xL7h\"}"
+  },
+  "fb_uid": {
+   "ok": false,
+   "error": "GET graph.facebook.com/17841454829509471: 400 {\"message\":\"Unsupported get request. Object with ID '17841454829509471' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\",\"code\":100,\"type\":\"GraphMethodException\",\"error_subcode\":33,\"fbtrace_id\":\"AQkRKqFvoUd3AHFmeI03"
+  },
+  "fb_me": {
+   "ok": true,
+   "data": {
+    "id": "122101961787588568",
+    "name": "TOKENAPI System User"
+   }
+  },
+  "fb_accounts": {
+   "ok": true,
+   "data": {
+    "data": []
+   }
+  }
+ },
+ "limit": null,
+ "probes": {
+  "0:me": {
+   "error": {
+    "message": "(#100) Tried accessing nonexisting field (business)",
+    "type": "OAuthException",
+    "code": 100,
+    "fbtrace_id": "Ac48hxJf5LWkRNS8LDWXWpf"
+   }
+  },
+  "1:me/assigned_pages": {
+   "error": {
+    "message": "(#100) Object does not exist, cannot be loaded due to missing permission or reviewable feature, or does not support this operation. This endpoint requires the 'pages_read_engagement' permission or the 'Page Public Content Access' feature or the 'Page Public Metadata Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pages, https://developers.facebook.com/docs/apps/review/feature#reference-PAGES_ACCESS and https://developers.facebook.com/docs/apps/review/feature#page-public-metadata-access for details.",
+    "type": "OAuthException",
+    "code": 100,
+    "fbtrace_id": "AV3lo6E_ve_LjypBtR_5kMK"
+   }
+  },
+  "2:me/instagram_accounts": {
+   "error": {
+    "message": "(#100) Tried accessing nonexisting field (instagram_accounts)",
+    "type": "OAuthException",
+    "code": 100,
+    "fbtrace_id": "ALOCjtak7vTYXqi7ezVjzJc"
+   }
+  },
+  "3:me/assigned_business_asset_groups": {
+   "data": []
+  },
+  "4:me/assigned_instagram_accounts": {
+   "data": [
+    {
+     "id": "17841456692873183"
+    }
+   ],
+   "paging": {
+    "cursors": {
+     "before": "QVFIVExFaFhUQU9WMGRsbGZAqZAlA5SGp5UDRmTmIwZA2NpdjhuVUI3N09kRUQtRGdKNktUYm11TU1PRktOcEZAQNHBQMmNIc3ZAQMExWUXd5MEdXanU2ME5TeHdB",
+     "after": "QVFIVExFaFhUQU9WMGRsbGZAqZAlA5SGp5UDRmTmIwZA2NpdjhuVUI3N09kRUQtRGdKNktUYm11TU1PRktOcEZAQNHBQMmNIc3ZAQMExWUXd5MEdXanU2ME5TeHdB"
+    }
+   }
+  }
+ },
+ "at": "2026-12-20T17:24:37.619Z"
+}
