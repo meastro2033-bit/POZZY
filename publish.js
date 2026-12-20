@@ -7,6 +7,8 @@ let UID = (process.env.IG_USER_ID || '').trim();
 const VER = process.env.IG_API_VERSION || 'v24.0';
 const IGH = 'https://graph.instagram.com', FBH = 'https://graph.facebook.com';
 let HOST = null;
+const WANT = (process.env.IG_USERNAME || 'pozzytivite').toLowerCase(); // yanlış hesaba ASLA paylaşma
+const isWant = d => d && String(d.username || '').toLowerCase() === WANT;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const clean = s => String(s).split(TOKEN || '\u0000').join('***');
 
@@ -27,26 +29,26 @@ const tryCall = async (...a) => { try { return { ok: true, data: await call(...a
 async function resolve(diag) {
   const tries = {};
   tries.ig_me = await tryCall(IGH, 'GET', 'me', { fields: 'user_id,username,account_type,media_count' });
-  if (tries.ig_me.ok) {
+  if (tries.ig_me.ok && isWant(tries.ig_me.data)) {
     HOST = IGH;
     UID = String(tries.ig_me.data.user_id || tries.ig_me.data.id || UID);
     if (!diag) return tries;
   }
   if (UID) tries.fb_uid = await tryCall(FBH, 'GET', UID, { fields: 'id,username,media_count' });
-  if (!HOST && tries.fb_uid && tries.fb_uid.ok) { HOST = FBH; if (!diag) return tries; }
+  if (!HOST && tries.fb_uid && tries.fb_uid.ok && isWant(tries.fb_uid.data)) { HOST = FBH; if (!diag) return tries; }
   tries.fb_assigned = await tryCall(FBH, 'GET', 'me/assigned_instagram_accounts', {});
   if (!HOST && tries.fb_assigned.ok) {
     for (const a of tries.fb_assigned.data.data || []) {
       const chk = await tryCall(FBH, 'GET', a.id, { fields: 'id,username,media_count' });
       tries['fb_' + a.id] = chk;
-      if (chk.ok) { HOST = FBH; UID = a.id; break; }
+      if (chk.ok && isWant(chk.data)) { HOST = FBH; UID = a.id; break; }
     }
     if (HOST && !diag) return tries;
   }
   tries.fb_me = await tryCall(FBH, 'GET', 'me', { fields: 'id,name' });
   tries.fb_accounts = await tryCall(FBH, 'GET', 'me/accounts', { fields: 'name,instagram_business_account{id,username}' });
   if (!HOST && tries.fb_accounts.ok) {
-    const acc = (tries.fb_accounts.data.data || []).find(a => a.instagram_business_account);
+    const acc = (tries.fb_accounts.data.data || []).find(a => isWant(a.instagram_business_account));
     if (acc) { HOST = FBH; UID = acc.instagram_business_account.id; }
   }
   return tries;
