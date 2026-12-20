@@ -1,0 +1,87 @@
+{
+ "ok": false,
+ "token_prefix": "EAA",
+ "token_len": 252,
+ "host": null,
+ "uid": "17841454829509471",
+ "tries": {
+  "ig_me": {
+   "ok": false,
+   "error": "GET graph.instagram.com/me: 400 {\"message\":\"Invalid OAuth access token - Cannot parse access token\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"ASuaye_m6JE02hFOkjuRxGc\"}"
+  },
+  "fb_uid": {
+   "ok": false,
+   "error": "GET graph.facebook.com/17841454829509471: 400 {\"message\":\"Unsupported get request. Object with ID '17841454829509471' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\",\"code\":100,\"type\":\"GraphMethodException\",\"error_subcode\":33,\"fbtrace_id\":\"AWA1tCTjD1TpXIaKokog"
+  },
+  "fb_me": {
+   "ok": true,
+   "data": {
+    "id": "122101961787588568",
+    "name": "TOKENAPI System User"
+   }
+  },
+  "fb_accounts": {
+   "ok": true,
+   "data": {
+    "data": []
+   }
+  }
+ },
+ "limit": null,
+ "probes": {
+  "0:debug_token": {
+   "error": {
+    "message": "(#100) You must provide an app access token, or a user access token that is an owner or developer of the app",
+    "type": "OAuthException",
+    "code": 100,
+    "fbtrace_id": "AJJ0Prl6B9Y_YbEvSI3q6Fc"
+   }
+  },
+  "1:me/permissions": {
+   "data": [
+    {
+     "permission": "instagram_basic",
+     "status": "granted"
+    },
+    {
+     "permission": "instagram_manage_comments",
+     "status": "granted"
+    },
+    {
+     "permission": "instagram_content_publish",
+     "status": "granted"
+    },
+    {
+     "permission": "instagram_manage_messages",
+     "status": "granted"
+    },
+    {
+     "permission": "public_profile",
+     "status": "granted"
+    }
+   ]
+  },
+  "2:me": {
+   "id": "122101961787588568",
+   "name": "TOKENAPI System User"
+  },
+  "3:17841454829509471": {
+   "error": {
+    "message": "Unsupported get request. Object with ID '17841454829509471' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api",
+    "code": 100,
+    "type": "GraphMethodException",
+    "error_subcode": 33,
+    "fbtrace_id": "ASW-DE87QyZDW55R8i-qEYQ"
+   }
+  },
+  "4:me/businesses": {
+   "error": {
+    "message": "(#100) Missing Permission",
+    "type": "OAuthException",
+    "code": 100,
+    "fbtrace_id": "AtMcXbC_tfA-LrgtoYsf4l8"
+   }
+  }
+ },
+ "at": "2026-12-20T17:23:18.937Z"
+}
