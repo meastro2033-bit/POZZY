@@ -1,0 +1,1 @@
+{"id": "diag-3", "kind": "diag", "probes": [{"path": "me", "params": {"fields": "id,name,business"}}, {"path": "me/assigned_pages"}, {"path": "me/instagram_accounts"}, {"path": "me/assigned_business_asset_groups"}, {"path": "me/assigned_instagram_accounts"}]}
