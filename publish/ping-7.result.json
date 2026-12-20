@@ -1,0 +1,62 @@
+{
+ "ok": true,
+ "token_prefix": "EAA",
+ "token_len": 261,
+ "host": "https://graph.facebook.com",
+ "uid": "17841454829509471",
+ "tries": {
+  "ig_me": {
+   "ok": false,
+   "error": "GET graph.instagram.com/me: 400 {\"message\":\"Invalid OAuth access token - Cannot parse access token\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AQH49cmGYIg2eD0P04MHE7M\"}"
+  },
+  "fb_uid": {
+   "ok": true,
+   "data": {
+    "id": "17841454829509471",
+    "media_count": 22,
+    "username": "pozzytivite"
+   }
+  },
+  "fb_assigned": {
+   "ok": true,
+   "data": {
+    "data": [
+     {
+      "id": "17841454829509471"
+     }
+    ],
+    "paging": {
+     "cursors": {
+      "before": "QVFIVHlYTW0yZAkJtX1NHekd5d2wzLWI4TmRCZAFc4R1cydGN6U3NwRnZAUOEFCZAk44S3hnc2h4MEMyZAy0tQzZAsRkwtcjdWTWhObnlyNU9DTHM3Rlc0TENGRFVB",
+      "after": "QVFIVHlYTW0yZAkJtX1NHekd5d2wzLWI4TmRCZAFc4R1cydGN6U3NwRnZAUOEFCZAk44S3hnc2h4MEMyZAy0tQzZAsRkwtcjdWTWhObnlyNU9DTHM3Rlc0TENGRFVB"
+     }
+    }
+   }
+  },
+  "fb_me": {
+   "ok": true,
+   "data": {}
+  },
+  "fb_accounts": {
+   "ok": true,
+   "data": {
+    "data": []
+   }
+  }
+ },
+ "limit": {
+  "ok": true,
+  "data": {
+   "data": [
+    {
+     "quota_usage": 10,
+     "config": {
+      "quota_total": 100,
+      "quota_duration": 86400
+     }
+    }
+   ]
+  }
+ },
+ "at": "2026-12-20T19:03:08.077Z"
+}
