@@ -1,0 +1,33 @@
+name: IG paylaş
+on:
+  push:
+    branches: [main]
+    paths: ['publish/*.json', '!publish/*.result.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: paylas
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Yeni işleri yayınla
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: node publish.js
+      - name: Sonuçları kaydet
+        run: |
+          git config user.name "pozzy-bot"
+          git config user.email "pozzy-bot@users.noreply.github.com"
+          git add publish
+          git diff --cached --quiet && exit 0
+          git commit -m "Paylaşım sonucu"
+          git pull --rebase origin main
+          git push origin main
