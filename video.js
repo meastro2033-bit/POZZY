@@ -1,6 +1,6 @@
 // type "video": içini ısıtan reel'i Actions içinde üretir → cards/<id>.mp4 (Higgs yok, her şey Git'te)
 // q: { id, type:"video", dir:"vids/<klasör>" (page.js + f916.py, istersen music.py/film.html),
-//      src:{ url:"<haber sitesinin mp4'ü>", ss:<başlangıç sn>, t:<klip süresi sn> }, dur:<toplam sn, 24.6>, amb_vol:1.0, music_vol:0.25 }
+//      src:{ url:"<haber sitesinin mp4'ü>", ss:<başlangıç sn>, t:<klip süresi sn> }, dur:<toplam sn, 24.6>, amb_vol:1.0, music_vol:0.25, stamp_t:<damga sn> }
 // Ortak motor video/ klasöründe (film.html, helpers.js, logo.js, render.js, music.py); dir içindekiler üstüne yazılır.
 const { execSync, spawn } = require('child_process');
 const fs = require('fs'), path = require('path');
@@ -17,7 +17,7 @@ module.exports = async function (q, id) {
   sh(`curl -sSL --fail -A "Mozilla/5.0" -o src.mp4 ${JSON.stringify(s.url)}`, W);
   sh(`ffmpeg -v error -ss ${s.ss} -i src.mp4 -t ${s.t} -vf fps=30 -q:v 2 raw/r%05d.jpg`, W);
   sh('python3 f916.py', W);
-  sh('python3 music.py music.wav', W);
+  sh(`STAMP_T=${q.stamp_t ?? 10} python3 music.py music.wav`, W);
   const amb = ok(`cd ${JSON.stringify(W)} && ffmpeg -v error -y -ss ${s.ss} -t ${s.t} -i src.mp4 -vn -ac 2 -ar 44100 amb.wav`);
   const srv = spawn('python3', ['-m', 'http.server', '8765'], { cwd: W, stdio: 'ignore' });
   await new Promise(r => setTimeout(r, 2000));
