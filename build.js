@@ -1,6 +1,7 @@
 // queue/<id>.json → cards/ altında Pozzytivite görselleri. Bitince cards/<id>.done.json yazar.
 // Ortak alanlar: id, type ("post" | "karusel" | "ozet" | "fetch"), date "GG.AA.YYYY", story (post/karusel için varsayılan true)
 //  post    : headline, spot, category, image_url, credit       → cards/<id>.jpg (+ cards/<id>-story.jpg)
+//            style: main | poster | polaroid | manset | rakam (+ stat:{value,label}) | alinti (+ quote:{text,by})
 //            image_url boşsa ya da inmezse sarı "İyi haber!" kartı
 //  karusel : headline, category, image_url, credit,
 //            karusel: {label, cover_title, slides:[{title, paragraphs:[..], stat:{value,label}, source}]} (1-3 detay)
@@ -8,7 +9,7 @@
 //  ozet    : day_label ("18 Aralık 2026 · Cuma"), items:[{category,title}] (3-5) → cards/<id>.jpg
 //  fetch   : items:[{name,url,sections}] → cards/dl/<id>-<name>.mp4 (fetch.js)
 //  video   : dir, src:{url,ss,t}, dur, amb_vol → cards/<id>.mp4 (video.js; motor video/ klasöründe)
-const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), P = require('./pozzy');
+const fs = require('fs'), path = require('path'), { chromium } = require('playwright'), P = require('./pozzy'), S = require('./stiller');
 const UA = 'PozzyCardBot/1.0 (github.com/meastro2033-bit/POZZY)';
 fs.mkdirSync('cards', { recursive: true });
 
@@ -17,6 +18,21 @@ async function fetchImg(url) {
   const ct = (r.headers.get('content-type') || '').split(';')[0];
   if (!r.ok || !ct.startsWith('image/')) throw new Error(`indirme: ${r.status} ${ct}`);
   return `data:${ct};base64,${Buffer.from(await r.arrayBuffer()).toString('base64')}`;
+}
+
+// post stili: q.style = main | poster | polaroid | rakam | alinti | manset (gerekli veri yoksa main/sari'ye düşer)
+function pick(q, d) {
+  const st = q.style || 'main';
+  if (st === 'rakam' && q.stat && q.stat.value) return S.rakam;
+  if (st === 'alinti' && q.quote && q.quote.text) return S.alinti;
+  if (!d.img) return P.sari;
+  return ({ main: P.main, poster: S.poster, polaroid: S.polaroid, manset: S.manset })[st] || P.main;
+}
+// story: sarı zeminli stillerde (polaroid, rakam) story de sarı zeminli olsun
+function storyOf(q, d) {
+  const pg = P.story(d);
+  if (d.img && ['polaroid', 'rakam'].includes(q.style)) pg.html = pg.html.replace('background:#FFF8EC;color:#2A2620', 'background:#FFC83D;color:#2A2620');
+  return pg;
 }
 
 (async () => {
@@ -51,10 +67,10 @@ async function fetchImg(url) {
         const pages = P.karusel(d);
         for (let i = 0; i < pages.length; i++) { await P.shoot(browser, pages[i], `cards/${id}-${i + 1}.jpg`); files.push(`${id}-${i + 1}.jpg`); }
       } else {
-        await P.shoot(browser, d.img ? P.main(d) : P.sari(d), `cards/${id}.jpg`); files.push(`${id}.jpg`);
+        await P.shoot(browser, pick(q, d)(d), `cards/${id}.jpg`); files.push(`${id}.jpg`);
       }
-      if (type !== 'ozet' && q.story !== false) { await P.shoot(browser, P.story(d), `cards/${id}-story.jpg`); files.push(`${id}-story.jpg`); }
-      fs.writeFileSync(done, JSON.stringify({ id, type, photo: !!d.img, files }, null, 1));
+      if (type !== 'ozet' && q.story !== false) { await P.shoot(browser, storyOf(q, d), `cards/${id}-story.jpg`); files.push(`${id}-story.jpg`); }
+      fs.writeFileSync(done, JSON.stringify({ id, type, style: type === 'post' ? (q.style || 'main') : undefined, photo: !!d.img, files }, null, 1));
       console.log(`[${id}] ${type} → ${files.join(', ')}`);
     } catch (e) {
       console.error(`[${id}] üretilemedi: ${e.message}`);
