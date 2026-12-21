@@ -21,7 +21,7 @@ function poster(d) {
     <span style="padding:10px 24px 12px;background:${YEL};color:${INK};border-radius:999px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:26px;line-height:1">${esc(d.category)}</span>
     <h1 ${fit(52)} style="margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:78px;line-height:1.05;text-shadow:0 3px 18px rgba(0,0,0,.35)">${esc(d.headline)}</h1>
     <p ${fit(24)} style="margin:0;font-size:30px;line-height:1.4;font-weight:600;color:#F2E8D6">${esc(d.spot)}</p>
-    <div style="align-self:stretch;display:flex;justify-content:space-between;align-items:center;padding-top:18px;border-top:2px solid rgba(255,248,236,.25);font-size:22px;font-weight:700;color:#E6DCC8"><span>${esc(d.credit)}</span><span>${esc(d.date)}</span></div>
+    <div style="align-self:stretch;display:flex;justify-content:space-between;align-items:center;padding-top:18px;border-top:2px solid rgba(255,248,236,.25);font-size:22px;font-weight:700;color:#E6DCC8"><span>${esc(d.credit)}</span></div>
   </div>
 </div>` };
 }
@@ -31,7 +31,7 @@ function polaroid(d) {
   return { w: 1080, h: 1350, html: `
 <div style="position:relative;width:1080px;height:1350px;box-sizing:border-box;padding:56px;overflow:hidden;background:${YEL};color:${INK};font-family:'Nunito',sans-serif;display:flex;flex-direction:column">
   <div style="position:absolute;inset:0;${dots(ORG, 0.45, 28)}"></div>
-  <div style="position:relative;display:flex;align-items:center;justify-content:space-between">${logo('yellow', 32)}<span style="font-size:24px;font-weight:800">${esc(d.date)}</span></div>
+  <div style="position:relative;display:flex;align-items:center;justify-content:space-between">${logo('yellow', 32)}</div>
   <div style="position:relative;margin:44px auto 0;width:860px;transform:rotate(-2.5deg);background:${CREAM};border:4px solid ${INK};border-radius:18px;box-shadow:10px 12px 0 ${INK};padding:26px 26px 30px">
     <div style="position:relative;height:560px;border-radius:10px;${photo(d.img)}">${creditPill(d.credit, 'right:16px;bottom:14px')}</div>
     <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 6px 0;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:30px"><span style="color:${COR}">${esc(d.category)}</span>${sun(46, { cheeks: true })}</div>
@@ -63,7 +63,7 @@ function rakam(d) {
     <h1 ${fit(46)} style="margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:66px;line-height:1.06">${esc(d.headline)}</h1>
     <p ${fit(22)} style="margin:0;font-size:29px;line-height:1.42;color:#5A5248">${esc(d.spot)}</p>
   </div>
-  <div style="position:relative;display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:700;color:#5A5248"><span>${esc(d.credit)}</span><span>${esc(d.date)}</span></div>
+  <div style="position:relative;display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:700;color:#5A5248"><span>${esc(d.credit)}</span></div>
 </div>` };
 }
 
@@ -87,7 +87,7 @@ function alinti(d) {
       <h1 ${fit(40)} style="margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:54px;line-height:1.08">${esc(d.headline)}</h1>
       <p ${fit(20)} style="margin:0;font-size:26px;line-height:1.4;color:#5A5248">${esc(d.spot)}</p>
     </div>
-    <div style="display:flex;justify-content:space-between;font-size:22px;font-weight:700;color:#D6EBDD"><span>${esc(d.credit)}</span><span>${esc(d.date)}</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:22px;font-weight:700;color:#D6EBDD"><span>${esc(d.credit)}</span></div>
   </div>
 </div>` };
 }
@@ -96,7 +96,7 @@ function alinti(d) {
 function manset(d) {
   return { w: 1080, h: 1350, html: `
 <div style="position:relative;width:1080px;height:1350px;box-sizing:border-box;padding:56px;overflow:hidden;background:${CREAM};color:${INK};font-family:'Nunito',sans-serif;display:flex;flex-direction:column;gap:30px">
-  <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:6px solid ${INK}">${logo('cream', 32)}<span style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:28px">${esc(d.date)}</span></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:6px solid ${INK}">${logo('cream', 32)}</div>
   <div style="display:flex;align-items:center;gap:16px"><span style="width:22px;height:22px;border-radius:50%;background:${COR}"></span><span style="font-size:26px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:${COR}">İyi haber · ${esc(d.category)}</span></div>
   <h1 ${fit(56)} style="margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:96px;line-height:1.0;letter-spacing:-1px">${esc(d.headline)}</h1>
   <div style="position:relative;flex:1;min-height:360px">

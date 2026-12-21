@@ -36,7 +36,7 @@ function main(d) {
       <h1 ${fit(50)} style="margin:0;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:68px;line-height:1.1">${esc(d.headline)}</h1>
       <p ${fit(24)} style="margin:0;font-size:30px;line-height:1.45;color:#5A5248">${esc(d.spot)}</p>
     </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:20px;border-top:2px solid #EADFC8">${logo('cream', 34)}<span style="font-size:24px;font-weight:700;color:#5A5248">${esc(d.date)}</span></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:20px;border-top:2px solid #EADFC8">${logo('cream', 34)}</div>
   </div>
 </div>` };
 }
@@ -45,7 +45,7 @@ function main(d) {
 function sari(d) {
   return { w: 1080, h: 1350, html: `
 <div style="width:1080px;height:1350px;box-sizing:border-box;padding:64px;overflow:hidden;background:#FFC83D;color:#2A2620;font-family:'Nunito',sans-serif;display:flex;flex-direction:column;justify-content:space-between">
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:24px">${logo('yellow', 34)}<span style="font-size:26px;font-weight:800">${esc(d.date)}</span></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:24px">${logo('yellow', 34)}</div>
   <div style="display:flex;flex-direction:column;align-items:flex-start;gap:44px">
     <div style="display:flex;align-items:center;gap:20px">${sun(150)}<span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:140px;line-height:1">İyi haber!</span></div>
     <h1 ${fit(56)} style="margin:0;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:88px;line-height:1.08">${esc(d.headline)}</h1>
