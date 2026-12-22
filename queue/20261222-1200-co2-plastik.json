@@ -1,0 +1,32 @@
+{
+  "id": "20261222-1200-co2-plastik",
+  "type": "karusel",
+  "date": "22.12.2026",
+  "headline": "Havadaki karbondioksitten geri dönüştürülebilir plastik ürettiler",
+  "category": "Bilim",
+  "image_url": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2352000/karbondioksit-co2-2352411.jpg",
+  "credit": "Temsili fotoğraf: TRT Haber",
+  "karusel": {
+    "label": "Dosya · Bilim",
+    "cover_title": "Havadaki karbondioksitten geri dönüştürülebilir plastik ürettiler",
+    "slides": [
+      {
+        "title": "Ne oldu?",
+        "paragraphs": ["Japonya'da RIKEN ve Tokyo Üniversitesi'nden araştırmacılar, havadaki karbondioksitten plastik üretmenin yolunu buldu.", "Üstelik yüksek sıcaklık, basınç ya da katalizör gerekmiyor."],
+        "stat": {"value": "%0,045", "label": "Havadaki CO₂ oranı. Yöntem bu düşük yoğunlukta bile çalışıyor."},
+        "source": "TRT Haber, EurekAlert"
+      },
+      {
+        "title": "Nasıl çalışıyor?",
+        "paragraphs": ["Araştırmacılar azot içeren amin ve guanidin bileşiklerinden bir sıvı karışım hazırladı.", "Karışım havaya bırakıldığında birkaç saat içinde karbondioksitle tepkimeye girip plastiğe dönüştü."],
+        "stat": {"value": "140°C", "label": "Sıcaklığa kadar dayanıklı kalıyor"},
+        "source": "TRT Haber, Science"
+      },
+      {
+        "title": "Neden önemli?",
+        "paragraphs": ["Plastik geri dönüştürülürken karbondioksit tekrar havaya karışmıyor, katı kalsiyum karbonata dönüşüyor. Bileşikler de geri kazanılıp yeniden kullanılabiliyor.", "Şimdilik laboratuvar aşamasında ama fosil yakıtlı plastiklere umut veren bir alternatif."],
+        "source": "TRT Haber, EurekAlert"
+      }
+    ]
+  }
+}
