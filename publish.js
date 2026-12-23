@@ -54,11 +54,11 @@ async function resolve(diag) {
   return tries;
 }
 async function waitReady(id, maxSec = 600) {
-  for (let t = 0; t < maxSec; t += 15) {
+  for (let t = 0; t < maxSec; t += 60) {
     const s = await api('GET', id, { fields: 'status_code,status' });
     if (s.status_code === 'FINISHED') return;
     if (s.status_code === 'ERROR' || s.status_code === 'EXPIRED') throw new Error(`container ${id}: ${s.status_code} ${s.status || ''}`);
-    await sleep(15000);
+    await sleep(60000);
   }
   throw new Error(`container ${id}: zaman aşımı`);
 }
