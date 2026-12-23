@@ -1,0 +1,42 @@
+{
+ "id": "20261223-1200-ayaktan-ele-parmak-nakli",
+ "type": "karusel",
+ "date": "23.12.2026",
+ "headline": "Kazada parmaklarını kaybeden gence ayağından iki parmak nakledildi",
+ "category": "Sağlık",
+ "image_url": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2512000/parmak-nakli-2512724.jpg",
+ "credit": "Fotoğraf: AA",
+ "karusel": {
+  "label": "Dosya · Sağlık",
+  "cover_title": "Ayağından aldılar, eline taktılar: Mehmet'in eli yeniden tutacak",
+  "slides": [
+   {
+    "title": "Ne oldu?",
+    "paragraphs": [
+     "Diyarbakır'da 19 Mart'ta kaza geçiren 19 yaşındaki Mehmet Dindar, sol elindeki tüm parmaklarını kaybetti.",
+     "Farklı bir merkezde geçirdiği ameliyatlara rağmen eli günlük hayatta işlevsiz kaldı."
+    ],
+    "stat": {"value": "8", "label": "Nakil öncesi geçirdiği ameliyat sayısı (yaklaşık)"},
+    "source": "TRT Haber, AA"
+   },
+   {
+    "title": "Nasıl yapıldı?",
+    "paragraphs": [
+     "Gaziantep'te önce elindeki yapışıklıklar iki ameliyatla açıldı.",
+     "Ardından sol ayağından alınan başparmak ve işaret parmağı, aynı seansta eline nakledildi."
+    ],
+    "stat": {"value": "7 sa", "label": "Süren nakil ameliyatı"},
+    "source": "TRT Haber, AA"
+   },
+   {
+    "title": "Sırada ne var?",
+    "paragraphs": [
+     "Mehmet taburcu edildi. Fizik tedaviden sonra elini kullanabilmesi hedefleniyor.",
+     "Doktoru, ayaktan alınan parmakların ayak fonksiyonlarında kayıp yaratmadığını söylüyor."
+    ],
+    "stat": {"value": "3 ay", "label": "Sürecek fizik tedavi"},
+    "source": "TRT Haber, AA"
+   }
+  ]
+ }
+}
