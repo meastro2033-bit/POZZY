@@ -1,0 +1,5 @@
+{
+ "ok": false,
+ "error": "POST graph.facebook.com/17841454829509471/media_publish: 403 {\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"Topluluğumuzu korumak için bazı hareketleri kısıtlıyoruz. Hata yaptığımızı düşünüyorsan bize bildir.\",\"error_user_title\":\"eylem engellendi\",\"fbtrace_id\":\"AuQadIYdLYBof6ZEB1UWi1-\"}",
+ "at": "2026-12-23T14:56:16.051Z"
+}
