@@ -222,7 +222,9 @@ for b in range(NF, NE):
 
 # ---------- SFX ----------
 add(pop(700), 0.15, 0.14); add(pop(820), 0.65, 0.1)
-add(stamp(), float(os.environ.get('STAMP_T', '10.0')), 0.4)  # damga anı (video.js q.stamp_t)
+if float(os.environ.get('STAMP_T', '10.0')) >= 0: add(stamp(), float(os.environ.get('STAMP_T', '10.0')), 0.4)  # damga anı (video.js q.stamp_t; -1 = yok)
+for ct in [float(x) for x in os.environ.get('VCUTS', '').split(',') if x.strip()]:  # parçalı kurguda kesme anları
+    add(whoosh(0.3), ct - 0.18, 0.14); add(pop(1100), ct, 0.08)
 if LONG:   # eski 24.6 sn şablon
     add(whoosh(0.45), CUT - 0.3, 0.2)
     add(boing(200, 480, 0.35), CUT + 0.47, 0.25)
