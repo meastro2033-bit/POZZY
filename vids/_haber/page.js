@@ -1,5 +1,8 @@
 // Pozzy · HABER REEL — haber kartını ~9-10 sn'lik reel'e çevirir. 1080×1920.
 // Veri video.js'in yazdığı data.js'den gelir: window.DATA = { category, headline, stat:{value,label}|null, photo:bool, outro:[satır1, satır2], cut, dur }
+// card.images ile birden çok foto: D.nphotos adet foto, D.photo_cuts (yoksa eşit aralık) anlarında kesme + zoom vuruşu.
+// card.stickers: _kurgu şablonundaki gibi [{ t, type: text|stamp|heart|paw|star|sparkle|sun, text, x, y, rot, size, dur }]
+// Seslendirme video.js'te karışır (q.vo); cut = seslendirme bitişi + ~0.4 sn, dur = cut + 3.
 // IG güvenli alan: bütün yazı/grafik y=270–1260, x<940 içinde.
 const NS = 'http://www.w3.org/2000/svg';
 const D = window.DATA || {};
@@ -57,7 +60,56 @@ function wrap(str, size, family, weight, maxW) {
   return lines;
 }
 
+// ---------------- sticker'lar (kesik kenarlı, beyaz konturlu) ----------------
+const ICON = {
+  heart: 'M0 26 C-34 2 -46 -18 -30 -34 C-18 -46 -4 -40 0 -28 C4 -40 18 -46 30 -34 C46 -18 34 2 0 26Z',
+  star: 'M0 -44 L12 -14 L44 -12 L19 8 L28 40 L0 22 L-28 40 L-19 8 L-44 -12 L-12 -14Z',
+  sparkle: 'M0 -46 Q7 -7 46 0 Q7 7 0 46 Q-7 7 -46 0 Q-7 -7 0 -46Z',
+};
+function dieCut(g, d, fill, sw = 16) {
+  el('path', { d, fill: C.ink, opacity: 0.35, transform: 'translate(6 8)', stroke: C.ink, 'stroke-width': sw, 'stroke-linejoin': 'round' }, g);
+  el('path', { d, fill: '#FFFFFF', stroke: '#FFFFFF', 'stroke-width': sw, 'stroke-linejoin': 'round' }, g);
+  el('path', { d, fill, stroke: C.ink, 'stroke-width': 4.5, 'stroke-linejoin': 'round' }, g);
+}
+function stickerEl(parent, o) {
+  const g = el('g', {}, parent), inner = el('g', {}, g);
+  const sz = o.size || 1;
+  if (o.type === 'stamp') { const s = stampL(inner, o.text, { size: 74, color: C.red, family: F.sans, padX: 30, padY: 14, border: 8 }); return { g, inner, stamp: s }; }
+  if (o.type === 'text') {
+    const fs_ = o.fs || 62, fam = F.head, w = measure(o.text, fs_, fam, 800) + 56, h = fs_ * 1.5;
+    const d = `M${-w / 2 + 22} ${-h / 2}H${w / 2 - 22}Q${w / 2} ${-h / 2} ${w / 2} ${-h / 2 + 22}V${h / 2 - 22}Q${w / 2} ${h / 2} ${w / 2 - 22} ${h / 2}H${-w / 2 + 22}Q${-w / 2} ${h / 2} ${-w / 2} ${h / 2 - 22}V${-h / 2 + 22}Q${-w / 2} ${-h / 2} ${-w / 2 + 22} ${-h / 2}Z`;
+    dieCut(inner, d, o.fill || C.yellow, 18);
+    txt(inner, o.text, { x: 0, y: fs_ * 0.36, 'font-size': fs_, 'font-family': fam, 'font-weight': 800, fill: o.color || C.ink, 'text-anchor': 'middle' });
+  } else if (o.type === 'paw') {
+    const pg = el('g', {}, inner);
+    const parts = [['ellipse', { cx: 0, cy: 14, rx: 30, ry: 26 }], ['ellipse', { cx: -34, cy: -18, rx: 13, ry: 17 }], ['ellipse', { cx: -12, cy: -38, rx: 13, ry: 17 }], ['ellipse', { cx: 12, cy: -38, rx: 13, ry: 17 }], ['ellipse', { cx: 34, cy: -18, rx: 13, ry: 17 }]];
+    for (const [pass, attrs] of [[0, { fill: '#FFFFFF', stroke: '#FFFFFF', 'stroke-width': 18 }], [1, { fill: o.fill || C.orange, stroke: C.ink, 'stroke-width': 4.5 }]])
+      parts.forEach(([tag, a]) => el(tag, { ...a, ...attrs }, pg));
+  } else if (o.type === 'sun') {
+    sunEl(inner, 46);
+  } else {
+    dieCut(inner, ICON[o.type] || ICON.star, o.fill || (o.type === 'heart' ? C.red : C.yellow));
+  }
+  inner.setAttribute('transform', `scale(${(o.type === 'text' ? sz : sz * 1.7).toFixed(3)})`);
+  return { g, inner };
+}
+function stickerAnim(s, o, t) {
+  const t1 = o.t + (o.dur || 2.4);
+  if (s.stamp) {
+    stampAnim(s.stamp, t, o.t, 0, 0, 0); tf(s.g, o.x, o.y, 1, o.rot || 0);
+    if (t > t1 - 0.3) op(s.g, 1 - seg(t, t1 - 0.3, t1)); else op(s.g, 1);
+    return;
+  }
+  if (t < o.t || t > t1) { op(s.g, 0); return; }
+  op(s.g, 1);
+  const p = seg(t, o.t, o.t + 0.38), out = seg(t, t1 - 0.22, t1);
+  const sc = E.back(p) * (1 - E.in(out)) * (1 + 0.04 * Math.sin((t - o.t) * 6));
+  tf(s.g, o.x, o.y + 4 * Math.sin((t - o.t) * 3), sc, (o.rot || 0) + 3 * Math.sin((t - o.t) * 4));
+}
+
 let PH = null; // fotoğrafın doğal boyutu (window.ready'de okunur)
+const NPH = Math.max(1, D.nphotos || 1);
+const PCUTS = D.photo_cuts || Array.from({ length: NPH - 1 }, (_, i) => +(((i + 1) * CUT) / NPH).toFixed(2));
 function buildAll() {
   // S1 · haber
   scene(0, CUT, g => {
@@ -65,7 +117,7 @@ function buildAll() {
     const blur = el('filter', { id: 'bgBlur', x: '-10%', y: '-10%', width: '120%', height: '120%' }, df);
     el('feGaussianBlur', { stdDeviation: 38 }, blur);
     const cp = el('clipPath', { id: 'phClip' }, df);
-    let bgImg = null, phG = null, phImg = null, frame = null, sunBig = null;
+    let bgImg = null, phG = null, phImg = null, phImgs = [], flash = null, frame = null, sunBig = null;
     // ölçüler
     const FX = 70, FW = 800;
     const HS = 64, LH = 74, maxW = FW - 64;
@@ -76,7 +128,8 @@ function buildAll() {
     let phTop = 390, phH = 0;
     if (PH) {
       el('rect', { width: W, height: H, fill: C.ink }, g);
-      bgImg = el('image', { href: 'photo.jpg', x: -60, y: -60, width: W + 120, height: H + 120, preserveAspectRatio: 'xMidYMid slice', filter: 'url(#bgBlur)', opacity: 0.85 }, g);
+      bgImg = el('g', { filter: 'url(#bgBlur)', opacity: 0.85 }, g);
+      var bgImgs = Array.from({ length: NPH }, (_, k) => el('image', { href: k ? `photo${k + 1}.jpg` : 'photo.jpg', x: -60, y: -60, width: W + 120, height: H + 120, preserveAspectRatio: 'xMidYMid slice' }, bgImg));
       el('rect', { width: W, height: H, fill: C.ink, opacity: 0.32 }, g);
       phH = Math.min(FW * PH.h / PH.w, cardTop + 40 - phTop);
       phH = Math.max(phH, 360);
@@ -86,7 +139,9 @@ function buildAll() {
       el('rect', { x: -14 + 10, y: -14 + 12, width: FW + 28, height: phH + 28, rx: 10, fill: C.ink, opacity: 0.45 }, frame);
       el('rect', { x: -14, y: -14, width: FW + 28, height: phH + 28, rx: 10, fill: C.cream }, frame);
       phG = el('g', { 'clip-path': 'url(#phClip)' }, frame);
-      phImg = el('image', { href: 'photo.jpg', x: 0, y: 0, width: FW, height: phH, preserveAspectRatio: 'xMidYMid slice' }, phG);
+      phImg = el('g', {}, phG);
+      phImgs = Array.from({ length: NPH }, (_, k) => el('image', { href: k ? `photo${k + 1}.jpg` : 'photo.jpg', x: 0, y: 0, width: FW, height: phH, preserveAspectRatio: 'xMidYMid slice' }, phImg));
+      flash = el('rect', { x: 0, y: 0, width: FW, height: phH, fill: C.cream, opacity: 0 }, phG);
     } else {
       el('rect', { width: W, height: H, fill: C.yellow }, g);
       halftone(g, { w: W, h: H, step: 24, angle: 45, color: C.orange, f: edgeF(1050), maxK: 0.6 }).setAttribute('class', 'mul');
@@ -116,6 +171,7 @@ function buildAll() {
     } else {
       stamp = stampL(g, D.stamp || 'GÜZEL HABER!', { size: 56, color: C.red, family: F.sans, padX: 26, padY: 12, border: 7 });
     }
+    const stk = (D.stickers || []).map(o => ({ o, s: stickerEl(g, o) }));
     const sx = stat ? 900 - stat.sw / 2 : 640, sy = stat ? cardTop - stat.sh / 2 - 8 : cardTop - 66;
     const sunY = stat ? Math.min(560, cardTop - stat.sh - 200) : Math.min(640, cardTop - 230);
     return t => {
@@ -124,7 +180,11 @@ function buildAll() {
         const p = E.out(seg(t, 0, 0.45));
         tf(frame, FX, phTop + 80 * (1 - p), 0.92 + 0.08 * E.back(seg(t, 0, 0.45)), -1.2 * p);
         op(frame, p);
-        const k = 1.0 + 0.1 * seg(t, 0, CUT);
+        const idx = PCUTS.filter(c => t >= c).length, c0 = idx ? PCUTS[idx - 1] : 0, c1 = idx < PCUTS.length ? PCUTS[idx] : CUT;
+        phImgs.forEach((im, j) => show(im, j === idx)); bgImgs.forEach((im, j) => show(im, j === idx));
+        let k = 1.0 + 0.1 * seg(t, c0, c1);
+        if (idx && t < c0 + 0.35) k += 0.09 * (1 - E.out(seg(t, c0, c0 + 0.35)));
+        op(flash, idx && t < c0 + 0.12 ? 0.6 * (1 - seg(t, c0, c0 + 0.12)) : 0);
         phImg.setAttribute('transform', `translate(${FW / 2} ${phH / 2}) scale(${k.toFixed(4)}) translate(${-FW / 2} ${-phH / 2})`);
       }
       if (sunBig) { popAt(sunBig.g, t, 0.05, 540, sunY, Math.sin(t * 1.8) * 5, 0.5); sunBig.rays.setAttribute('transform', `rotate(${(t * 30).toFixed(1)})`); }
@@ -134,6 +194,7 @@ function buildAll() {
       hl.forEach((c, i) => charsPop(c, t, 0.42 + i * 0.32, 0.016, 0.28, 26));
       if (stat) popAt(stat, t, 1.7, sx, sy, -5, 0.45);
       if (stamp) stampAnim(stamp, t, D.stamp_t || 1.7, sx, sy, -7);
+      stk.forEach(({ o, s }) => stickerAnim(s, o, t));
     };
   });
   // S2 · kısa kapanış: marka güneşi
@@ -224,7 +285,7 @@ window.render = async t => {
 };
 window.ready = (async () => {
   const st = D.stat ? `${D.stat.value} ${D.stat.label}` : '';
-  const sample = `İyi haber · ${D.category || ''} ${D.headline || ''} ${st} ${(D.outro || []).join(' ')} GÜZEL HABER! Her gün bir iyi haber. Takip et → @pozzytivite`;
+  const sample = `İyi haber · ${D.category || ''} ${D.headline || ''} ${st} ${(D.outro || []).join(' ')} ${(D.stickers || []).map(o => o.text || '').join(' ')} GÜZEL HABER! Her gün bir iyi haber. Takip et → @pozzytivite`;
   await Promise.all(['800 50px "Baloo 2"', '700 50px "Fredoka"', '900 50px "Nunito"'].map(f => document.fonts.load(f, sample)));
   await document.fonts.ready;
   if (D.photo !== false) PH = await new Promise(r => { const im = new Image(); im.onload = () => r(im.naturalWidth > 10 ? { w: im.naturalWidth, h: im.naturalHeight } : null); im.onerror = () => r(null); im.src = 'photo.jpg'; });
