@@ -6,7 +6,11 @@ import wave, sys, os
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'music.wav')
 
 SR = 44100
-DUR = 24.6
+# süreler: VDUR = toplam, VCUT = klibin bittiği an (kapanış başlar). Varsayılan: 24.6 / 16.95 (eski uzun şablon)
+DUR = float(os.environ.get('VDUR', '24.6'))
+CUT = float(os.environ.get('VCUT', '16.95'))
+import math
+LONG = (DUR - CUT) >= 5
 N = int(SR * DUR)
 L = np.zeros(N); R = np.zeros(N)
 rng = np.random.default_rng(7)
@@ -195,7 +199,9 @@ def meow(dur=0.5, f0=640, gain=0.6):
 C_, Am, F_, G_ = [60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]
 prog = [F_, G_, C_, Am]
 LUL = [[72, 0, 0, 76, 0, 0, 74, 0], [74, 0, 0, 79, 0, 0, 77, 0], [76, 0, 79, 0, 84, 0, 79, 0], [76, 0, 0, 72, 0, 0, 71, 0]]
-for b in range(9):   # 0..18 s (footage + first end line)
+NE = int(math.ceil(DUR / 2.0 - 0.4))           # toplam ölçü (uzun şablonda 12)
+NF = min(int(math.ceil((CUT + 0.5) / 2.0)), NE - 1)  # klip ölçüleri (uzun şablonda 9)
+for b in range(NF):   # klip (+ kapanışın ilk satırı)
     t0 = b * BAR; ch = prog[b % 4]
     add(pad([m + 12 for m in ch], BAR), t0, 0.12)
     add(bass(ch[0] - 24, 0.6), t0, 0.28); add(bass(ch[0] - 24, 0.4), t0 + 1.0, 0.2)
@@ -205,23 +211,31 @@ for b in range(9):   # 0..18 s (footage + first end line)
     for k, m in enumerate(LUL[b % 4]):
         if m: add(bell(m, 1.2) if b < 2 else pluck(m), t0 + k * BEAT / 2, 0.09 if b < 2 else 0.13, pan=0.25 if k % 2 else -0.25)
 # end card: brighter, then resolve
-for b in range(9, 12):
-    t0 = b * BAR; ch = [C_, F_, C_][b - 9]
-    add(pad([m + 12 for m in ch], BAR * (1.6 if b == 11 else 1)), t0, 0.12)
+for b in range(NF, NE):
+    last = b == NE - 1; j = b - NF
+    t0 = b * BAR; ch = C_ if last else [C_, F_][j % 2]
+    add(pad([m + 12 for m in ch], BAR * (1.6 if last else 1)), t0, 0.12)
     add(bass(ch[0] - 24, 0.6), t0, 0.26)
-    for k in range(4): add(kick(0.55), t0 + k * BEAT, 0.24 if b < 11 else 0.0)
-    for k, m in enumerate([79, 0, 84, 0, 83, 0, 79, 0] if b == 9 else [77, 0, 81, 0, 84, 0, 81, 0] if b == 10 else [72, 76, 79, 84, 0, 0, 0, 0]):
-        if m: add(pluck(m) if b < 11 else bell(m, 1.8), t0 + k * BEAT / 2, 0.12, pan=-0.2 + 0.05 * k)
+    for k in range(4): add(kick(0.55), t0 + k * BEAT, 0.24 if not last else 0.0)
+    for k, m in enumerate([72, 76, 79, 84, 0, 0, 0, 0] if last else [79, 0, 84, 0, 83, 0, 79, 0] if j % 2 == 0 else [77, 0, 81, 0, 84, 0, 81, 0]):
+        if m: add(pluck(m) if not last else bell(m, 1.8), t0 + k * BEAT / 2, 0.12, pan=-0.2 + 0.05 * k)
 
 # ---------- SFX ----------
 add(pop(700), 0.15, 0.14); add(pop(820), 0.65, 0.1)
 add(stamp(), float(os.environ.get('STAMP_T', '10.0')), 0.4)  # damga anı (video.js q.stamp_t)
-add(whoosh(0.45), 16.65, 0.2)
-add(boing(200, 480, 0.35), 17.42, 0.25)
-add(sparkle(), 17.9, 0.32)
-add(sparkle(), 22.3, 0.22)
-add(pop(900), 20.4, 0.14)
-add(pop(1000), 21.3, 0.14)
+if LONG:   # eski 24.6 sn şablon
+    add(whoosh(0.45), CUT - 0.3, 0.2)
+    add(boing(200, 480, 0.35), CUT + 0.47, 0.25)
+    add(sparkle(), CUT + 0.95, 0.32)
+    add(sparkle(), CUT + 5.35, 0.22)
+    add(pop(900), CUT + 3.45, 0.14)
+    add(pop(1000), CUT + 4.35, 0.14)
+else:      # kısa kapanış (~3 sn): güneş düşer, yazılar, logo, takip chip'i
+    add(whoosh(0.45), CUT - 0.3, 0.2)
+    add(boing(200, 480, 0.35), CUT + 0.47, 0.25)
+    add(sparkle(), CUT + 0.8, 0.3)
+    add(pop(900), CUT + 1.6, 0.14)
+    add(pop(1000), CUT + 2.1, 0.14)
 
 mix = np.stack([L, R]); t = np.arange(N) / SR
 mix *= np.clip((DUR - t) / 0.8, 0, 1)
