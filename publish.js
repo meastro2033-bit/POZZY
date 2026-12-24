@@ -62,9 +62,30 @@ async function waitReady(id, maxSec = 600) {
   }
   throw new Error(`container ${id}: zaman aşımı`);
 }
-async function publish(creation) {
+// Instagram bazen media_publish'e hata döndürüp (ör. 403 code 4 / 2207051) paylaşımı YİNE DE yapıyor.
+// Bu yüzden hata gelince son paylaşımlara bakıyoruz: bulduysak başarılı say, asla yeniden deneme.
+const tsec = t => Date.parse(String(t).replace(/([+-]\d\d)(\d\d)$/, '$1:$2')) / 1000;
+async function findRecent(since, edge, cap) {
+  try {
+    const fields = edge === 'stories' ? 'id,timestamp,permalink' : 'id,caption,timestamp,permalink';
+    const r = await api('GET', `${UID}/${edge}`, { fields, limit: '10' });
+    const head = c => String(c || '').slice(0, 80);
+    return (r.data || []).find(x => tsec(x.timestamp) >= since && (cap == null || head(x.caption) === head(cap))) || null;
+  } catch (e) { return null; }
+}
+async function publish(creation, { cap = null, edge = 'media' } = {}) {
   await waitReady(creation);
-  const m = await api('POST', `${UID}/media_publish`, { creation_id: creation });
+  const since = Math.floor(Date.now() / 1000) - 90;
+  let m;
+  try { m = await api('POST', `${UID}/media_publish`, { creation_id: creation }); }
+  catch (e) {
+    for (const wait of [15000, 45000]) {
+      await sleep(wait);
+      const f = await findRecent(since, edge, cap);
+      if (f) return { media_id: f.id, permalink: f.permalink || null, published_despite_error: clean(e.message).slice(0, 300) };
+    }
+    throw e;
+  }
   let permalink = null;
   try { permalink = (await api('GET', m.id, { fields: 'permalink' })).permalink; } catch (e) {}
   return { media_id: m.id, permalink };
@@ -86,22 +107,22 @@ async function run(job) {
   if (!HOST) throw new Error('Token ile Instagram hesabına erişilemedi: ' + JSON.stringify(tries).slice(0, 600));
   const out = { ok: true, host: HOST };
   const cap = job.caption || '';
-  if (job.kind === 'post') out.feed = await publish(await single(job.media[0], { caption: cap }));
+  if (job.kind === 'post') out.feed = await publish(await single(job.media[0], { caption: cap }), { cap });
   else if (job.kind === 'carousel') {
     const kids = [];
     for (const u of job.media) kids.push(await single(u, { is_carousel_item: 'true' }));
     for (const k of kids) await waitReady(k);
-    out.feed = await publish((await api('POST', `${UID}/media`, { media_type: 'CAROUSEL', children: kids.join(','), caption: cap })).id);
+    out.feed = await publish((await api('POST', `${UID}/media`, { media_type: 'CAROUSEL', children: kids.join(','), caption: cap })).id, { cap });
   } else if (job.kind === 'reel') {
     const extra = { media_type: 'REELS', video_url: job.media[0], caption: cap, share_to_feed: 'true' };
     if (job.thumb_offset_ms != null) extra.thumb_offset = String(job.thumb_offset_ms);
-    out.feed = await publish((await api('POST', `${UID}/media`, extra)).id);
+    out.feed = await publish((await api('POST', `${UID}/media`, extra)).id, { cap });
   } else if (job.kind === 'story') {
-    out.story = await publish(await single(job.media[0], { media_type: 'STORIES' }));
+    out.story = await publish(await single(job.media[0], { media_type: 'STORIES' }), { edge: 'stories' });
   } else throw new Error(`bilinmeyen kind: ${job.kind}`);
   if (job.story_media) {
     await sleep((job.story_delay_sec ?? 120) * 1000);
-    try { out.story = await publish(await single(job.story_media, { media_type: 'STORIES' })); }
+    try { out.story = await publish(await single(job.story_media, { media_type: 'STORIES' }), { edge: 'stories' }); }
     catch (e) { out.story_error = clean(e.message); }
   }
   return out;
