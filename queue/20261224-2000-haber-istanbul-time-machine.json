@@ -1,0 +1,10 @@
+{"id":"20261224-2000-haber-istanbul-time-machine","type":"video","dir":"vids/_haber","cut":12.6,"dur":15.6,"stamp_t":1.7,
+ "vo":{"url":"https://d8j0ntlcm91z4.cloudfront.net/user_3A3vywT1qtBxOFHlSkfM3TwUkdK/hf_20261224_165343_fde3fab0-e96e-455f-980f-25bbe5564266.mp3","start":0.25},
+ "card":{"category":"Kültür","headline":"Eski İstanbul sokakları arşivler ve yapay zekâyla 3 boyutlu canlanıyor",
+  "image_url":"https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2512000/eski-istanbul-2513026.jpg",
+  "stat":{"value":"60 yıl","label":"gazete arşivi"},
+  "stickers":[{"t":3.8,"type":"text","text":"Zaman yolculuğu!","x":330,"y":460,"rot":-6,"dur":3.2},
+              {"t":6.0,"type":"star","x":800,"y":470,"rot":12,"dur":2.6},
+              {"t":9.6,"type":"sparkle","x":220,"y":760,"rot":0,"dur":2.6},
+              {"t":9.8,"type":"sun","x":790,"y":480,"rot":0,"size":0.8,"dur":2.6}],
+  "outro":["Her gün","bir iyi haber."]}}
