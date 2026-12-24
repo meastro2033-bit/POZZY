@@ -1,10 +1,10 @@
 // Pozzy · KURGULU REEL — parçalı kesim + Faye seslendirmesi + altyazı + sticker'lar + kısa kapanış. 1080×1920.
-// video.js data.js'i yazar: window.DATA = { cut, dur, nv, cut_times:[kesme anları], vo_start }. Her video için yalnızca CFG'yi doldur.
+// video.js data.js'i yazar: window.DATA = { cut, dur, nv, cut_times:[kesme anları], vo_start, cfg }. Her video için CFG'yi kuyruktaki q.cfg ile ver (dosya kopyalamaya gerek yok).
 // Zamanlar ÇIKIŞ videosunun saniyesi (0 = videonun başı). IG güvenli alan: yazı/grafik y=270–1260, x<940.
 const NS = 'http://www.w3.org/2000/svg';
 const D = window.DATA || {};
 const CUT = D.cut || 9.75, DUR = D.dur || CUT + 3.45, NV = D.nv || Math.round(CUT * 30), CUTS = D.cut_times || [];
-const CFG = {
+const CFG = Object.assign({
   chip: 'İçini ısıtan · Şehir',            // üst köşe chip'i
   title: ['Başlık satırı 1', 'satır 2'],     // 2 satırlık başlık kartı (2. satır mercan)
   label_y: 290,                              // chip'in y'si (üst bant; altyazı altta), kart +72 altında
@@ -18,7 +18,7 @@ const CFG = {
   // altyazı: [başla, bit, 'metin *vurgu*'] — seslendirmenin cümleleri (silencedetect ile ölç, vo_start ekle)
   subs: [[0.3, 3.0, 'Örnek *altyazı* satırı.']],
   outro: ['Kapanış', 'cümlesi.'],
-};
+}, D.cfg || {});
 const W = 1080, H = 1920, FPS = 30;
 const C = { paper: '#F6EDDA', ink: '#2A2620', navy: '#2A2620', yellow: '#FFC83D', red: '#E8574A', orange: '#FF9F1C', cream: '#FFF8EC' };
 const F = { head: "'Baloo 2'", num: "'Fredoka'", sans: "'Nunito'", mono: "'JetBrains Mono'" };
