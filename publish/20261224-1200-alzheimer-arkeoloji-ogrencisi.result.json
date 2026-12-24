@@ -1,0 +1,14 @@
+{
+ "ok": true,
+ "host": "https://graph.facebook.com",
+ "feed": {
+  "media_id": "17890479339627443",
+  "permalink": "https://www.instagram.com/p/DhU0mTOEtDd/",
+  "published_despite_error": "POST graph.facebook.com/17841454829509471/media_publish: 403 {\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"Topluluğumuzu korumak için bazı hareketleri kısıtlıyoruz. Hata yaptığımızı düşünüyorsan bize bil"
+ },
+ "story": {
+  "media_id": "18172648831473263",
+  "permalink": "https://www.instagram.com/stories/pozzytivite/4059101695912536227"
+ },
+ "at": "2026-12-24T08:57:38.628Z"
+}
