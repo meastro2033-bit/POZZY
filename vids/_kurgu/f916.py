@@ -9,6 +9,10 @@ CW = 608                       # 1080 yükseklikte 9:16 kesim genişliği
 P = [(0.0, 960), (99, 960)]    # (t, kesim merkezi cx): aksiyonu takip et
 STATIC = []                    # [((x0,y0,x1,y1), t_bas, t_bit)] ajans logosu, yer chip'i, plaka → kutu bulanıklığı
 FACES = []                     # her yüz için ayrı liste: [[(t,cx,cy,r), ...], ...] (izinsiz çocuk yüzü vb.) → piksel+blur daire
+if os.path.exists('f916.json'):   # video.js q.f916'dan yazar
+    J = json.load(open('f916.json')); T0 = J.get('T0', T0); CW = J.get('CW', CW)
+    P = [tuple(x) for x in J.get('P', P)]; STATIC = [(tuple(b), a, c) for b, a, c in J.get('STATIC', STATIC)]
+    FACES = [[tuple(k) for k in K] for K in J.get('FACES', FACES)]
 def lerp(t, K):
     if t <= K[0][0]: return K[0][1:]
     for a, b in zip(K, K[1:]):

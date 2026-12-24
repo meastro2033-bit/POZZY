@@ -5,6 +5,7 @@
 //      card:{ category, headline, image_url, stat:{value,label}|null, outro:["Her gün","bir iyi haber."] } }
 // PARÇALI KURGU: src.cuts = [[ss, t], ...] → parçalar uç uca eklenir (src.ss/src.t yerine). tmap.json = her karenin kaynak saniyesi (f916.py okur).
 // SESLENDİRME: vo = { url: "<mp3>", start: 0.25, gain: 1.0 } → klipte müzik vo_music (0.12), video sesi vo_amb (0.35); kapanışta müzik tam ses.
+// KURGU AYARI KUYRUKTA: q.cfg → sayfanın CFG'sinin üstüne yazılır (vids/_kurgu: chip,title,stickers,subs,outro...), q.f916 → f916.json (T0,CW,P,STATIC,FACES).
 // data.js her zaman yazılır: window.DATA = { cut, dur, nv, cut_times, vo_start, ...card }
 // Ortak motor video/ klasöründe (film.html, helpers.js, logo.js, render.js, music.py); dir içindekiler üstüne yazılır.
 const { execSync, spawn } = require('child_process');
@@ -23,6 +24,8 @@ module.exports = async function (q, id) {
   let cut = s ? segs.reduce((a, g) => a + g[1], 0) : (q.cut || 6.6);
   const cutTimes = []; { let acc = 0; for (const g of segs.slice(0, -1)) { acc += g[1]; cutTimes.push(+acc.toFixed(3)); } }
   let meta = { cut, dur, cut_times: cutTimes, stamp_t: q.stamp_t };
+  if (q.cfg) meta.cfg = q.cfg;
+  if (q.f916) fs.writeFileSync(path.join(W, 'f916.json'), JSON.stringify(q.f916));
   if (q.card) { // haber reel: veriyi ve fotoğrafı sayfaya ver
     const c = q.card;
     // card.images: [url, ...] birden çok foto → aralarında kesme (yoksa card.image_url tek foto)
