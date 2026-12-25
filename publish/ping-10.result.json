@@ -1,0 +1,31 @@
+{
+ "ok": false,
+ "token_prefix": "EAA",
+ "token_len": 261,
+ "host": null,
+ "uid": "17841454829509471",
+ "tries": {
+  "ig_me": {
+   "ok": false,
+   "error": "GET graph.instagram.com/me: 400 {\"message\":\"Invalid OAuth access token - Cannot parse access token\",\"type\":\"OAuthException\",\"code\":190,\"fbtrace_id\":\"AzvS_vZJpAtGZHmDsx1INhk\"}"
+  },
+  "fb_uid": {
+   "ok": false,
+   "error": "GET graph.facebook.com/17841454829509471: 400 {\"message\":\"API access blocked.\",\"code\":200,\"type\":\"OAuthException\",\"error_subcode\":5258005,\"fbtrace_id\":\"AqDb-fQrj8sj1IQl5qnmFg-\"}"
+  },
+  "fb_assigned": {
+   "ok": false,
+   "error": "GET graph.facebook.com/me/assigned_instagram_accounts: 400 {\"message\":\"API access blocked.\",\"code\":200,\"type\":\"OAuthException\",\"error_subcode\":5258005,\"fbtrace_id\":\"Aq_tZA7JItKFvg8WV54e-9m\"}"
+  },
+  "fb_me": {
+   "ok": false,
+   "error": "GET graph.facebook.com/me: 400 {\"message\":\"API access blocked.\",\"type\":\"OAuthException\",\"code\":200,\"error_subcode\":5258005,\"fbtrace_id\":\"AYZiB3OLYTaQLD2njHgjHiz\"}"
+  },
+  "fb_accounts": {
+   "ok": false,
+   "error": "GET graph.facebook.com/me/accounts: 400 {\"message\":\"API access blocked.\",\"type\":\"OAuthException\",\"code\":200,\"error_subcode\":5258005,\"fbtrace_id\":\"AMWHemTjcoomvbjow8Roe-U\"}"
+  }
+ },
+ "limit": null,
+ "at": "2026-12-25T16:53:13.831Z"
+}
