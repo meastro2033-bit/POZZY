@@ -1,0 +1,5 @@
+{
+ "ok": false,
+ "error": "Token ile Instagram hesabına erişilemedi: {\"ig_me\":{\"ok\":false,\"error\":\"GET graph.instagram.com/me: 400 {\\\"message\\\":\\\"Invalid OAuth access token - Cannot parse access token\\\",\\\"type\\\":\\\"OAuthException\\\",\\\"code\\\":190,\\\"fbtrace_id\\\":\\\"A4azQGgJIXQPXKAKqm8yXjL\\\"}\"},\"fb_uid\":{\"ok\":false,\"error\":\"GET graph.facebook.com/17841454829509471: 400 {\\\"message\\\":\\\"API access blocked.\\\",\\\"code\\\":200,\\\"type\\\":\\\"OAuthException\\\",\\\"error_subcode\\\":5258005,\\\"fbtrace_id\\\":\\\"A_XwH65Okv1iqlor3YWlbYU\\\"}\"},\"fb_assigned\":{\"ok\":false,\"error\":\"GET graph.facebook.com/me/assigned_instagram_accounts: 400 {\\\"message\\\":\\\"API access blocked.\\\",\\\"code\\\":200,\\\"type\\\":",
+ "at": "2026-12-25T12:03:58.802Z"
+}
