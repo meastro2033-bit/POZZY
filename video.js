@@ -8,6 +8,7 @@
 // KURGU AYARI KUYRUKTA: q.cfg → sayfanın CFG'sinin üstüne yazılır (vids/_kurgu: chip,title,stickers,subs,outro...), q.f916 → f916.json (T0,CW,P,STATIC,FACES).
 // data.js her zaman yazılır: window.DATA = { cut, dur, nv, cut_times, vo_start, ...card }
 // Ortak motor video/ klasöründe (film.html, helpers.js, logo.js, render.js, music.py); dir içindekiler üstüne yazılır.
+// KAYNAK: src.url .m3u8 ise (ör. TRT HLS cdn-v.pr.trt.com.tr/.../1080p.m3u8) ffmpeg ile kopyalanır; büyük .mov/.mp4 yavaş inerse HLS'yi kullan.
 const { execSync, spawn } = require('child_process');
 const fs = require('fs'), path = require('path');
 const sh = (c, cwd) => execSync(c, { cwd, stdio: 'inherit', timeout: 1200000 });
@@ -40,7 +41,7 @@ module.exports = async function (q, id) {
   }
   let amb = false;
   if (s) {
-    sh(`curl -sSL --fail -A "Mozilla/5.0" -o src.mp4 ${JSON.stringify(s.url)}`, W);
+    sh(/\.m3u8(\?|$)/.test(s.url) ? `ffmpeg -v error -y -user_agent "Mozilla/5.0" -i ${JSON.stringify(s.url)} -c copy -bsf:a aac_adtstoasc src.mp4` : `curl -sSL --fail --connect-timeout 30 -m 900 -A "Mozilla/5.0" -o src.mp4 ${JSON.stringify(s.url)}`, W);
     const tmap = []; let n = 0;
     segs.forEach(([ss, t], k) => {
       const d = path.join(W, `seg${k}`); fs.mkdirSync(d);
